@@ -1,0 +1,1 @@
+# O jogo usa só o Python puro: não precisa instalar nada.

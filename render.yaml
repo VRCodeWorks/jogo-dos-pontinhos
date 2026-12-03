@@ -1,0 +1,15 @@
+# Configuração para publicar o Jogo dos Pontinhos no Render (render.com), plano grátis.
+# O Render lê este arquivo quando você cria um "Blueprint" apontando para o repositório.
+services:
+  - type: web
+    name: jogo-dos-pontinhos
+    runtime: python
+    plan: free
+    buildCommand: python --version        # não há nada para instalar
+    startCommand: python pontinhos4.py
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_KEY                    # sua chave de host: o Render pergunta na criação
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.7
